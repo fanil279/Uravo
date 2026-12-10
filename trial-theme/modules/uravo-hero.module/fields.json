@@ -22,8 +22,10 @@
     "name": "background_desktop",
     "type": "image",
     "default": {
-      "src": "images/uravo/hero/hero-photo-bg.png",
-      "alt": ""
+      "src": "https://uravo-149907703.hs-sites-eu1.com/hubfs/raw_assets/public/trial-theme/images/uravo/hero/hero-photo-bg.png",
+      "alt": "",
+      "width": 1440,
+      "height": 786
     }
   },
   {
@@ -31,8 +33,10 @@
     "name": "background_mobile",
     "type": "image",
     "default": {
-      "src": "images/uravo/hero/hero-photo-diamonds.png",
-      "alt": ""
+      "src": "https://uravo-149907703.hs-sites-eu1.com/hubfs/raw_assets/public/trial-theme/images/uravo/hero/hero-photo-diamonds.png",
+      "alt": "",
+      "width": 2444,
+      "height": 3144
     }
   }
 ]
