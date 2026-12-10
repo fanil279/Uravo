@@ -1,0 +1,37 @@
+{% macro href(link) -%}
+	{%- if link and link.url and link.url.href -%}
+		{{- link.url.href -}}
+	{%- endif -%}
+{%- endmacro %}
+
+{% macro resolved_src(image, fallback) -%}
+	{%- if image and image.src and '://' in image.src -%}
+		{{- image.src -}}
+	{%- else -%}
+		{{- get_asset_url(fallback) -}}
+	{%- endif -%}
+{%- endmacro %}
+
+<section class="case-study" id="case-study" tabindex="-1" aria-labelledby="case-study-title" style="--case-study-mesh: url('{{ resolved_src(module.mesh, '../../images/uravo/case/case-study-mesh.png') }}');">
+	<p class="case-study-label">{{ module.eyebrow }}</p>
+	<h2 id="case-study-title" lang="en">{{ module.title }}</h2>
+
+	<div class="case-grid">
+		{% for card in module.cards %}
+		<a class="case-card" href="{{ href(card.link) }}">
+			<img src="{{ resolved_src(card.image, '../../images/uravo/case/case-01.jpg') }}" alt="" loading="lazy" width="319" height="200">
+			<h3>{{ card.company }}</h3>
+			<p>{{ card.title_text }}</p>
+			<ul class="case-tags">
+				{%- for tag in card.tags -%}
+				<li{% if tag.english %} lang="en"{% endif %}>{{ tag.tag_text }}</li>
+				{%- endfor -%}
+			</ul>
+		</a>
+		{% endfor %}
+	</div>
+
+	<a class="case-study-link btn" href="{{ href(module.button_link) }}" lang="en">
+		{{ module.button_label }} <img src="{{ resolved_src(module.arrow, '../../images/uravo/icons/arrow-right.svg') }}" alt="" width="23" height="9">
+	</a>
+</section>

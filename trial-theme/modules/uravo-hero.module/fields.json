@@ -1,0 +1,38 @@
+[
+  {
+    "label": "Eyebrow",
+    "name": "eyebrow",
+    "type": "text",
+    "default": "Management Innovation"
+  },
+  {
+    "label": "Title lead",
+    "name": "title_lead",
+    "type": "text",
+    "default": "経営プロセスに"
+  },
+  {
+    "label": "Title emphasis",
+    "name": "title_emphasis",
+    "type": "text",
+    "default": "革新を"
+  },
+  {
+    "label": "Desktop background",
+    "name": "background_desktop",
+    "type": "image",
+    "default": {
+      "src": "images/uravo/hero/hero-photo-bg.png",
+      "alt": ""
+    }
+  },
+  {
+    "label": "Mobile art",
+    "name": "background_mobile",
+    "type": "image",
+    "default": {
+      "src": "images/uravo/hero/hero-photo-diamonds.png",
+      "alt": ""
+    }
+  }
+]

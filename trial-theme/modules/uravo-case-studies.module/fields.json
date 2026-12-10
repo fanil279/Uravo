@@ -1,0 +1,193 @@
+[
+  {
+    "label": "Eyebrow",
+    "name": "eyebrow",
+    "type": "text",
+    "default": "導入事例"
+  },
+  {
+    "label": "Title",
+    "name": "title",
+    "type": "text",
+    "default": "Case Study"
+  },
+  {
+    "label": "Mesh",
+    "name": "mesh",
+    "type": "image",
+    "default": {
+      "src": "images/uravo/case/case-study-mesh.png",
+      "alt": ""
+    }
+  },
+  {
+    "label": "Button label",
+    "name": "button_label",
+    "type": "text",
+    "default": "View More"
+  },
+  {
+    "label": "Button link",
+    "name": "button_link",
+    "type": "link",
+    "supported_types": [
+      "EXTERNAL",
+      "CONTENT",
+      "FILE",
+      "EMAIL_ADDRESS",
+      "BLOG",
+      "PHONE_NUMBER"
+    ],
+    "default": {
+      "url": {
+        "href": "#case-study",
+        "type": "EXTERNAL"
+      },
+      "open_in_new_tab": false,
+      "no_follow": false
+    }
+  },
+  {
+    "label": "Button icon",
+    "name": "arrow",
+    "type": "image",
+    "default": {
+      "src": "images/uravo/icons/arrow-right.svg",
+      "alt": ""
+    }
+  },
+  {
+    "label": "Cards",
+    "name": "cards",
+    "type": "group",
+    "occurrence": {
+      "min": 1,
+      "max": 9,
+      "default": 3
+    },
+    "children": [
+      {
+        "label": "Image",
+        "name": "image",
+        "type": "image",
+        "default": {
+          "src": "images/uravo/case/case-01.jpg",
+          "alt": ""
+        }
+      },
+      {
+        "label": "Company",
+        "name": "company",
+        "type": "text",
+        "default": "株式会社　株式会社"
+      },
+      {
+        "label": "Title text",
+        "name": "title_text",
+        "type": "text",
+        "default": "タイトルタイトルタイトルタイトルタイトルタイトルタイトルタイトル"
+      },
+      {
+        "label": "Link",
+        "name": "link",
+        "type": "link",
+        "supported_types": [
+          "EXTERNAL",
+          "CONTENT",
+          "FILE",
+          "EMAIL_ADDRESS",
+          "BLOG",
+          "PHONE_NUMBER"
+        ],
+        "default": {
+          "url": {
+            "href": "#case-study",
+            "type": "EXTERNAL"
+          },
+          "open_in_new_tab": false,
+          "no_follow": false
+        }
+      },
+      {
+        "label": "Tags",
+        "name": "tags",
+        "type": "group",
+        "occurrence": {
+          "min": 0,
+          "max": 8,
+          "default": 4
+        },
+        "children": [
+          {
+            "label": "Tag",
+            "name": "tag_text",
+            "type": "text",
+            "default": ""
+          },
+          {
+            "label": "English",
+            "name": "english",
+            "type": "boolean",
+            "default": false
+          }
+        ],
+        "default": [
+          { "tag_text": "Zero sales", "english": true },
+          { "tag_text": "コンサルティング", "english": false },
+          { "tag_text": "従業員50人", "english": false },
+          { "tag_text": "計画設計コンサルティング", "english": false }
+        ]
+      }
+    ],
+    "default": [
+      {
+        "image": { "src": "images/uravo/case/case-01.jpg", "alt": "" },
+        "company": "株式会社　株式会社",
+        "title_text": "タイトルタイトルタイトルタイトルタイトルタイトルタイトルタイトル",
+        "link": {
+          "url": { "href": "#case-study", "type": "EXTERNAL" },
+          "open_in_new_tab": false,
+          "no_follow": false
+        },
+        "tags": [
+          { "tag_text": "Zero sales", "english": true },
+          { "tag_text": "コンサルティング", "english": false },
+          { "tag_text": "従業員50人", "english": false },
+          { "tag_text": "計画設計コンサルティング", "english": false }
+        ]
+      },
+      {
+        "image": { "src": "images/uravo/case/case-01.jpg", "alt": "" },
+        "company": "株式会社　株式会社",
+        "title_text": "タイトルタイトルタイトルタイトルタイトルタイトルタイトルタイトル",
+        "link": {
+          "url": { "href": "#case-study", "type": "EXTERNAL" },
+          "open_in_new_tab": false,
+          "no_follow": false
+        },
+        "tags": [
+          { "tag_text": "Zero sales", "english": true },
+          { "tag_text": "コンサルティング", "english": false },
+          { "tag_text": "従業員50人", "english": false },
+          { "tag_text": "計画設計コンサルティング", "english": false }
+        ]
+      },
+      {
+        "image": { "src": "images/uravo/case/case-01.jpg", "alt": "" },
+        "company": "株式会社　株式会社",
+        "title_text": "タイトルタイトルタイトルタイトルタイトルタイトルタイトルタイトル",
+        "link": {
+          "url": { "href": "#case-study", "type": "EXTERNAL" },
+          "open_in_new_tab": false,
+          "no_follow": false
+        },
+        "tags": [
+          { "tag_text": "Zero sales", "english": true },
+          { "tag_text": "コンサルティング", "english": false },
+          { "tag_text": "従業員50人", "english": false },
+          { "tag_text": "計画設計コンサルティング", "english": false }
+        ]
+      }
+    ]
+  }
+]

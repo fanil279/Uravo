@@ -1,0 +1,40 @@
+{% macro href(link) -%}
+	{%- if link and link.url and link.url.href -%}
+		{{- link.url.href -}}
+	{%- endif -%}
+{%- endmacro %}
+
+{% macro resolved_src(image, fallback) -%}
+	{%- if image and image.src and '://' in image.src -%}
+		{{- image.src -}}
+	{%- else -%}
+		{{- get_asset_url(fallback) -}}
+	{%- endif -%}
+{%- endmacro %}
+
+<section class="members" id="members" tabindex="-1" aria-labelledby="members-title">
+	<p class="members-label">{{ module.eyebrow }}</p>
+	<h2 id="members-title" lang="en">{{ module.title }}</h2>
+
+	<div class="member-slider">
+		<button class="member-arrow member-prev" type="button" aria-label="{{ module.previous_label }}" aria-controls="member-track"></button>
+
+		<div class="member-viewport">
+			<ul class="member-track" id="member-track">
+				{%- for person in module.people -%}
+				<li class="member-card">
+					<img src="{{ resolved_src(person.photo, '../../images/uravo/members/member-01.png') }}" alt="{{ person.photo.alt }}" loading="lazy" width="313" height="330">
+					<p>{{ person.role_text }}</p>
+					<h3 class="member-name">{{ person.person_name }}</h3>
+				</li>
+				{%- endfor -%}
+			</ul>
+		</div>
+
+		<button class="member-arrow member-next" type="button" aria-label="{{ module.next_label }}" aria-controls="member-track"></button>
+	</div>
+
+	<a class="members-link btn" href="{{ href(module.button_link) }}" lang="en">
+		{{ module.button_label }} <img src="{{ resolved_src(module.arrow, '../../images/uravo/icons/arrow-right.svg') }}" alt="" width="23" height="9">
+	</a>
+</section>

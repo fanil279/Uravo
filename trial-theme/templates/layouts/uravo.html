@@ -1,0 +1,43 @@
+<!--
+  templateType: none
+  isAvailableForNewContent: false
+  label: Uラボ layout
+-->
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>{{ content.html_title }}</title>
+  <meta name="description" content="{{ content.meta_description }}">
+  <meta name="theme-color" content="#082600">
+  <link rel="icon" type="image/svg+xml" href="{{ get_asset_url('../../images/uravo/uravo-logo.svg') }}">
+  {{ standard_header_includes }}
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;700&amp;display=swap">
+  <link rel="stylesheet" href="{{ get_asset_url('../../css/uravo/base.css') }}">
+  <link rel="stylesheet" href="{{ get_asset_url('../../css/uravo/components.css') }}">
+  <link rel="stylesheet" href="{{ get_asset_url('../../css/uravo/header.css') }}">
+  <link rel="stylesheet" href="{{ get_asset_url('../../css/uravo/hero.css') }}">
+  <link rel="stylesheet" href="{{ get_asset_url('../../css/uravo/intro.css') }}">
+  <link rel="stylesheet" href="{{ get_asset_url('../../css/uravo/service.css') }}">
+  <link rel="stylesheet" href="{{ get_asset_url('../../css/uravo/case-study.css') }}">
+  <link rel="stylesheet" href="{{ get_asset_url('../../css/uravo/members.css') }}">
+  <link rel="stylesheet" href="{{ get_asset_url('../../css/uravo/news.css') }}">
+  <link rel="stylesheet" href="{{ get_asset_url('../../css/uravo/cta.css') }}">
+  <link rel="stylesheet" href="{{ get_asset_url('../../css/uravo/footer.css') }}">
+</head>
+<body style="--icon-chevron: url('{{ get_asset_url('../../images/uravo/icons/icon-chevron.png') }}'); --icon-plus: url('{{ get_asset_url('../../images/uravo/icons/icon-plus.png') }}'); --icon-minus: url('{{ get_asset_url('../../images/uravo/icons/icon-minus.png') }}');">
+  {% block header %}
+  {% endblock header %}
+
+  <main id="main" tabindex="-1">
+    {% block body %}
+    {% endblock body %}
+  </main>
+
+  {% block footer %}
+  {% endblock footer %}
+
+  <script src="{{ get_asset_url('../../js/uravo-main.js') }}" defer></script>
+  {{ standard_footer_includes }}
+</body>
+</html>

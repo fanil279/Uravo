@@ -1,0 +1,24 @@
+{% macro href(link) -%}
+	{%- if link and link.url and link.url.href -%}
+		{{- link.url.href -}}
+	{%- endif -%}
+{%- endmacro %}
+
+{% macro resolved_src(image, fallback) -%}
+	{%- if image and image.src and '://' in image.src -%}
+		{{- image.src -}}
+	{%- else -%}
+		{{- get_asset_url(fallback) -}}
+	{%- endif -%}
+{%- endmacro %}
+
+<div class="cta">
+	<a class="cta-link cta-recruit" id="recruit" tabindex="-1" href="{{ href(module.recruit.link) }}" style="--cta-image: url('{{ resolved_src(module.recruit.image, '../../images/uravo/menu/btn-recruit-sp.jpg') }}');">
+		<span class="cta-label">{{ module.recruit.eyebrow }}</span>
+		<h2 lang="en">{{ module.recruit.title }}</h2>
+	</a>
+	<a class="cta-link cta-contact" id="contact" tabindex="-1" href="{{ href(module.contact.link) }}" style="--cta-image: url('{{ resolved_src(module.contact.image, '../../images/uravo/menu/btn-contact-sp.jpg') }}');">
+		<span class="cta-label">{{ module.contact.eyebrow }}</span>
+		<h2 lang="en">{{ module.contact.title }}</h2>
+	</a>
+</div>

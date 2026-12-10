@@ -1,0 +1,85 @@
+[
+  {
+    "label": "Eyebrow",
+    "name": "eyebrow",
+    "type": "text",
+    "default": "メンバー"
+  },
+  {
+    "label": "Title",
+    "name": "title",
+    "type": "text",
+    "default": "Member"
+  },
+  {
+    "label": "Previous button label",
+    "name": "previous_label",
+    "type": "text",
+    "default": "前へ"
+  },
+  {
+    "label": "Next button label",
+    "name": "next_label",
+    "type": "text",
+    "default": "次へ"
+  },
+  {
+    "label": "Button label",
+    "name": "button_label",
+    "type": "text",
+    "default": "View More"
+  },
+  {
+    "label": "Button link",
+    "name": "button_link",
+    "type": "link",
+    "supported_types": ["EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG", "PHONE_NUMBER"],
+    "default": {
+      "url": { "href": "#members", "type": "EXTERNAL" },
+      "open_in_new_tab": false,
+      "no_follow": false
+    }
+  },
+  {
+    "label": "Button icon",
+    "name": "arrow",
+    "type": "image",
+    "default": { "src": "images/uravo/icons/arrow-right.svg", "alt": "" }
+  },
+  {
+    "label": "People",
+    "name": "people",
+    "type": "group",
+    "occurrence": { "min": 1, "max": 12, "default": 5 },
+    "children": [
+      {
+        "label": "Photo",
+        "name": "photo",
+        "type": "image",
+        "default": {
+          "src": "images/uravo/members/member-01.png",
+          "alt": "???????????"
+        }
+      },
+      {
+        "label": "Role",
+        "name": "role_text",
+        "type": "text",
+        "default": "役職が入ります"
+      },
+      {
+        "label": "Name",
+        "name": "person_name",
+        "type": "text",
+        "default": "田中　太郎"
+      }
+    ],
+    "default": [
+      { "photo": { "src": "images/uravo/members/member-01.png", "alt": "???????????" }, "role_text": "役職が入ります", "person_name": "田中　太郎" },
+      { "photo": { "src": "images/uravo/members/member-01.png", "alt": "???????????" }, "role_text": "役職が入ります", "person_name": "田中　太郎" },
+      { "photo": { "src": "images/uravo/members/member-01.png", "alt": "???????????" }, "role_text": "役職が入ります", "person_name": "田中　太郎" },
+      { "photo": { "src": "images/uravo/members/member-01.png", "alt": "???????????" }, "role_text": "役職が入ります", "person_name": "田中　太郎" },
+      { "photo": { "src": "images/uravo/members/member-01.png", "alt": "???????????" }, "role_text": "役職が入ります", "person_name": "田中　太郎" }
+    ]
+  }
+]

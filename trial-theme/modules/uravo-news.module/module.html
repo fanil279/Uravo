@@ -1,0 +1,34 @@
+{% macro href(link) -%}
+	{%- if link and link.url and link.url.href -%}
+		{{- link.url.href -}}
+	{%- endif -%}
+{%- endmacro %}
+
+{% macro resolved_src(image, fallback) -%}
+	{%- if image and image.src and '://' in image.src -%}
+		{{- image.src -}}
+	{%- else -%}
+		{{- get_asset_url(fallback) -}}
+	{%- endif -%}
+{%- endmacro %}
+
+<section class="news" id="news" tabindex="-1" aria-labelledby="news-title">
+	<p class="news-label">{{ module.eyebrow }}</p>
+	<h2 id="news-title" lang="en">{{ module.title }}</h2>
+
+	<ul class="news-list">
+		{% for item in module.items %}
+		<li>
+			<a class="news-item" href="{{ href(item.link) }}">
+				<p class="news-date">{{ item.date_text }}<span>{{ item.date_line }}</span></p>
+				<p class="news-tag">{{ item.news_tag }}</p>
+				<p class="news-copy">{{ item.summary }}<span>{{ item.summary_extra }}</span></p>
+			</a>
+		</li>
+		{% endfor %}
+	</ul>
+
+	<a class="btn news-link" href="{{ href(module.button_link) }}" lang="en">
+		{{ module.button_label }} <img src="{{ resolved_src(module.arrow, '../../images/uravo/icons/arrow-right.svg') }}" alt="" width="23" height="9">
+	</a>
+</section>

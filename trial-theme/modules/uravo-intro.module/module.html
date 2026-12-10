@@ -1,0 +1,40 @@
+{% macro href(link) -%}
+	{%- if link and link.url and link.url.href -%}
+		{{- link.url.href -}}
+	{%- endif -%}
+{%- endmacro %}
+
+{% macro resolved_src(image, fallback) -%}
+	{%- if image and image.src and '://' in image.src -%}
+		{{- image.src -}}
+	{%- else -%}
+		{{- get_asset_url(fallback) -}}
+	{%- endif -%}
+{%- endmacro %}
+
+<section class="intro" id="company" tabindex="-1" aria-labelledby="intro-title" style="--intro-diamond: url('{{ resolved_src(module.diamond_desktop, '../../images/uravo/decor/diamonds-green-sp.png') }}'); --intro-diamond-mobile: url('{{ resolved_src(module.diamond_mobile, '../../images/uravo/decor/diamonds-gray.png') }}');">
+	<div class="intro-title" id="intro-title">
+		<p class="intro-title-en" lang="en">{{ module.title_line_1 }}<br class="intro-desktop-break"> {{ module.title_line_2 }}</p>
+		<p class="intro-title-ja">{{ module.title_ja }}</p>
+	</div>
+
+	<div class="intro-content">
+		<p class="intro-statement">{{ module.statement_lead }}<br>{{ module.statement_before_blank }}<span class="intro-blank">{{ module.statement_blank }}</span>{{ module.statement_after_blank }}</p>
+
+		<div class="intro-copy intro-copy-desktop">
+			{% for paragraph in module.desktop_paragraphs %}
+			<p>{%- if paragraph.english_line -%}<span lang="en">{{ paragraph.english_line }}</span><br>{%- endif -%}{%- for line in (paragraph.copy or '')|split('\n') -%}{%- if not loop.first -%}<br>{%- endif -%}{{ line }}{%- endfor -%}</p>
+			{% endfor %}
+		</div>
+
+		<div class="intro-copy intro-copy-mobile">
+			{% for paragraph in module.mobile_paragraphs %}
+			<p>{%- for line in (paragraph.copy or '')|split('\n') -%}{%- if not loop.first -%}<br>{%- endif -%}{{ line }}{%- endfor -%}</p>
+			{% endfor %}
+		</div>
+
+		<a class="intro-link btn" href="{{ href(module.button_link) }}" lang="en">
+			{{ module.button_label }} <img src="{{ resolved_src(module.arrow, '../../images/uravo/icons/arrow-right.svg') }}" alt="{{ module.arrow.alt|default('', true) }}" width="23" height="9">
+		</a>
+	</div>
+</section>

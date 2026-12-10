@@ -1,0 +1,63 @@
+{% macro href(link) -%}
+	{%- if link and link.url and link.url.href -%}
+		{{- link.url.href -}}
+	{%- endif -%}
+{%- endmacro %}
+
+{% macro resolved_src(image, fallback) -%}
+	{%- if image and image.src and '://' in image.src -%}
+		{{- image.src -}}
+	{%- else -%}
+		{{- get_asset_url(fallback) -}}
+	{%- endif -%}
+{%- endmacro %}
+
+<footer class="site-footer">
+	<div class="footer-content">
+		<a class="brand footer-brand-desktop" href="{{ href(module.home_link) }}" aria-label="{{ module.home_label }}">
+			<span class="brand-desktop" aria-hidden="true">
+				<svg viewBox="0 0 52 48" fill="none">
+					<path d="M13 3 38 4 50 24 38 44 13 44 1 24Z M18 1 41 10 46 33 28 47 6 37 4 14Z M10 7 34 2 49 20 41 42 18 47 3 29Z" stroke="currentColor" stroke-width=".6"/>
+				</svg>
+				<span lang="en">{{ module.logo_word }}</span>
+			</span>
+		</a>
+
+		<nav class="footer-navigation" aria-label="{{ module.nav_label }}">
+			<ul class="footer-columns">
+				{% for group in module.groups %}
+				<li class="footer-group">
+					<a href="{{ href(group.link) }}">{{ group.link_label }}</a>
+					<button class="footer-toggle" type="button" aria-label="{{ group.toggle_label }}" aria-expanded="false" aria-controls="footer-panel-{{ loop.index }}" hidden></button>
+					<ul class="footer-submenu" id="footer-panel-{{ loop.index }}">
+						{% for link in group.links %}
+						<li><a href="{{ href(link.link) }}"{% if link.accessible_name %} aria-label="{{ link.accessible_name }}"{% endif %}>{{ link.link_label }}</a></li>
+						{% endfor %}
+					</ul>
+				</li>
+				{% endfor %}
+				<li>
+					<ul class="footer-direct-links">
+						{% for link in module.direct_links %}
+						<li><a href="{{ href(link.link) }}">{%- if link.label_mobile -%}<span class="footer-case-desktop">{{ link.link_label }}</span><span class="footer-case-mobile">{{ link.label_mobile }}</span>{%- else -%}{{ link.link_label }}{%- endif -%}</a></li>
+						{% endfor %}
+					</ul>
+				</li>
+				<li><a href="{{ href(module.privacy_link) }}">{{ module.privacy_label }}</a></li>
+			</ul>
+		</nav>
+
+		<a class="brand footer-brand-mobile" href="{{ href(module.home_link) }}" aria-label="{{ module.home_label }}">
+			<span class="brand-mobile">
+				<img src="{{ resolved_src(module.logo_mobile, '../../images/uravo/uravo-logo.svg') }}" alt="{{ module.logo_mobile.alt|default('', true) }}" width="191" height="79">
+			</span>
+		</a>
+	</div>
+
+	<div class="footer-copyright">
+		<a href="{{ href(module.copyright_link) }}">
+			<span class="footer-copyright-desktop">{{ module.copyright_desktop }}</span>
+			<span class="footer-copyright-mobile" lang="en">{{ module.copyright_mobile }}</span>
+		</a>
+	</div>
+</footer>

@@ -1,0 +1,74 @@
+[
+  {
+    "label": "Recruit",
+    "name": "recruit",
+    "type": "group",
+    "children": [
+      {
+        "label": "Label text",
+        "name": "eyebrow",
+        "type": "text",
+        "default": "採用情報"
+      },
+      {
+        "label": "Title",
+        "name": "title",
+        "type": "text",
+        "default": "Recruit"
+      },
+      {
+        "label": "Link",
+        "name": "link",
+        "type": "link",
+        "supported_types": ["EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG", "PHONE_NUMBER"],
+        "default": {
+          "url": { "href": "#recruit", "type": "EXTERNAL" },
+          "open_in_new_tab": false,
+          "no_follow": false
+        }
+      },
+      {
+        "label": "Image",
+        "name": "image",
+        "type": "image",
+        "default": { "src": "images/uravo/menu/btn-recruit-sp.jpg", "alt": "" }
+      }
+    ]
+  },
+  {
+    "label": "Contact",
+    "name": "contact",
+    "type": "group",
+    "children": [
+      {
+        "label": "Label text",
+        "name": "eyebrow",
+        "type": "text",
+        "default": "お問い合わせ"
+      },
+      {
+        "label": "Title",
+        "name": "title",
+        "type": "text",
+        "default": "Contact"
+      },
+      {
+        "label": "Link",
+        "name": "link",
+        "type": "link",
+        "supported_types": ["EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG", "PHONE_NUMBER"],
+        "default": {
+          "url": { "href": "#contact", "type": "EXTERNAL" },
+          "open_in_new_tab": false,
+          "no_follow": false
+        }
+      },
+      {
+        "label": "Image",
+        "name": "image",
+        "type": "image",
+        "default": { "src": "images/uravo/menu/btn-contact-sp.jpg", "alt": "" }
+      }
+    ]
+  }
+]

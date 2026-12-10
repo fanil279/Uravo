@@ -1,0 +1,21 @@
+{% macro resolved_src(image, fallback) -%}
+	{%- if image and image.src and '://' in image.src -%}
+		{{- image.src -}}
+	{%- else -%}
+		{{- get_asset_url(fallback) -}}
+	{%- endif -%}
+{%- endmacro %}
+
+<div class="logo-slider" aria-hidden="true">
+	<div class="logo-slider-track">
+		<div class="logo-slider-group">
+			{%- for logo in module.logos -%}
+			{%- if logo.image.src and 'logo-02' in logo.image.src -%}
+			<img src="{{ resolved_src(logo.image, '../../images/uravo/slider/logo-02.png') }}" alt="{{ logo.image.alt|default('', true) }}" width="358" height="108">
+			{%- else -%}
+			<img src="{{ resolved_src(logo.image, '../../images/uravo/slider/logo-01.png') }}" alt="{{ logo.image.alt|default('', true) }}" width="358" height="108">
+			{%- endif -%}
+			{%- endfor -%}
+		</div>
+	</div>
+</div>

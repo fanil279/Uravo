@@ -1,0 +1,202 @@
+[
+  {
+    "label": "Eyebrow",
+    "name": "eyebrow",
+    "type": "text",
+    "default": "事業内容"
+  },
+  {
+    "label": "Title",
+    "name": "title",
+    "type": "text",
+    "default": "Service"
+  },
+  {
+    "label": "Desktop intro",
+    "name": "intro_desktop",
+    "type": "text",
+    "allow_new_line": true,
+    "default": "CTFGROUPは総合マーケティング支援事業を通して、企業様様のニーズに合わせた最適な\nご提案をさせていただいております。\n「新規開拓をしたいけどノウハウがない。人的リソースが足りない。」\n「営業チームのパフォーマンスを上げたい。」\nCTFGROUPはそんなお悩みを持つ企業様に特化したzを行っています。"
+  },
+  {
+    "label": "Mobile intro",
+    "name": "intro_mobile",
+    "type": "text",
+    "allow_new_line": true,
+    "default": "「人的リソースが足りない。しかし採用活動が上手く進まない...。」\n株式会社CTF GROUPは、そんな中小零細企業に特化した新しい総合マーケティング支援を行っています。\n新規顧客の開拓、販路拡大、代理店の開拓などの様々なニーズに対し、インバウンド・アウトバウンド施策両方を網羅している弊社だからこそ、最適なご提案が可能です。"
+  },
+  {
+    "label": "Gold diamond",
+    "name": "diamond",
+    "type": "image",
+    "default": {
+      "src": "images/uravo/decor/diamonds-gold.png",
+      "alt": ""
+    }
+  },
+  {
+    "label": "Shared mobile card image",
+    "name": "mobile_image",
+    "type": "image",
+    "default": {
+      "src": "images/uravo/service/service-mobile.jpg",
+      "alt": ""
+    }
+  },
+  {
+    "label": "Button icon",
+    "name": "arrow",
+    "type": "image",
+    "default": {
+      "src": "images/uravo/icons/arrow-right.svg",
+      "alt": ""
+    }
+  },
+  {
+    "label": "Cards",
+    "name": "cards",
+    "type": "group",
+    "occurrence": {
+      "min": 1,
+      "max": 8,
+      "default": 4
+    },
+    "children": [
+      {
+        "label": "Slug",
+        "name": "slug",
+        "type": "text",
+        "default": "service"
+      },
+      {
+        "label": "Number",
+        "name": "service_number",
+        "type": "text",
+        "default": "01"
+      },
+      {
+        "label": "Category",
+        "name": "category",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "label": "Image",
+        "name": "image",
+        "type": "image",
+        "default": {
+          "src": "images/uravo/service/service-01.jpg",
+          "alt": ""
+        }
+      },
+      {
+        "label": "Japanese title",
+        "name": "title_ja",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "label": "English title",
+        "name": "title_en",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "label": "Description",
+        "name": "copy",
+        "type": "text",
+        "allow_new_line": true,
+        "default": ""
+      },
+      {
+        "label": "Button label",
+        "name": "link_label",
+        "type": "text",
+        "default": "View More"
+      },
+      {
+        "label": "Button link",
+        "name": "link",
+        "type": "link",
+        "supported_types": [
+          "EXTERNAL",
+          "CONTENT",
+          "FILE",
+          "EMAIL_ADDRESS",
+          "BLOG",
+          "PHONE_NUMBER"
+        ],
+        "default": {
+          "url": {
+            "href": "#service",
+            "type": "EXTERNAL"
+          },
+          "open_in_new_tab": false,
+          "no_follow": false
+        }
+      }
+    ],
+    "default": [
+      {
+        "slug": "zero-sales",
+        "service_number": "01",
+        "category": "アウトバウンド支援",
+        "image": { "src": "images/uravo/service/service-01.jpg", "alt": "" },
+        "title_ja": "ゼロセールス",
+        "title_en": "ZERO SALES",
+        "copy": "営業戦略の立案からマーケティング実行まで企業様の営業においての0→1を構築します。\n営業リソース0、営業データ0など企業様のありとあらゆる0をプロフェッショナルたちがご支援いたします。",
+        "link_label": "View More",
+        "link": {
+          "url": { "href": "#zero-sales", "type": "EXTERNAL" },
+          "open_in_new_tab": false,
+          "no_follow": false
+        }
+      },
+      {
+        "slug": "zero-marketing",
+        "service_number": "02",
+        "category": "インバウンド支援",
+        "image": { "src": "images/uravo/service/service-02.jpg", "alt": "" },
+        "title_ja": "ゼロマーケティング",
+        "title_en": "ZERO MARKETING",
+        "copy": "幅広い媒体の中からお客様の業種・業態に合った最適な広告を提案します。各媒体に精通したプロフェッショナルたちが多角的な目線から調査、分析し多様な方法を提案、お客様の目的達成をご支援いたします。",
+        "link_label": "View More",
+        "link": {
+          "url": { "href": "#zero-marketing", "type": "EXTERNAL" },
+          "open_in_new_tab": false,
+          "no_follow": false
+        }
+      },
+      {
+        "slug": "zero-promotion",
+        "service_number": "03",
+        "category": "SNS運用代行支援",
+        "image": { "src": "images/uravo/service/service-03.jpg", "alt": "" },
+        "title_ja": "ゼロプロモーション",
+        "title_en": "ZERO PROMOTION",
+        "copy": "SNS運用の課題に応じて、最適なサービスをご提案いたします。\n戦略のプランニングから運用代行・コンサルティング・効果検証まで、ワンストップでご支援いたします。",
+        "link_label": "View More",
+        "link": {
+          "url": { "href": "#zero-promotion", "type": "EXTERNAL" },
+          "open_in_new_tab": false,
+          "no_follow": false
+        }
+      },
+      {
+        "slug": "zero-unit",
+        "service_number": "04",
+        "category": "クラウドソーシング活用支援",
+        "image": { "src": "images/uravo/service/service-04.jpg", "alt": "" },
+        "title_ja": "ゼロユニット",
+        "title_en": "ZERO UNIT",
+        "copy": "クラウドワーカーを活用した業務組織の組織構築支援サービス。\n組織作りから業務支援まで幅広くサポートできる体制を完備しております。",
+        "link_label": "View More",
+        "link": {
+          "url": { "href": "#zero-unit", "type": "EXTERNAL" },
+          "open_in_new_tab": false,
+          "no_follow": false
+        }
+      }
+    ]
+  }
+]

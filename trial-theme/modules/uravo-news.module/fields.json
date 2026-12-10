@@ -1,0 +1,120 @@
+[
+  {
+    "label": "Eyebrow",
+    "name": "eyebrow",
+    "type": "text",
+    "default": "お知らせ"
+  },
+  {
+    "label": "Title",
+    "name": "title",
+    "type": "text",
+    "default": "NEWS"
+  },
+  {
+    "label": "Items",
+    "name": "items",
+    "type": "group",
+    "occurrence": { "min": 1, "max": 12, "default": 4 },
+    "children": [
+      {
+        "label": "Date",
+        "name": "date_text",
+        "type": "text",
+        "default": "0000/00"
+      },
+      {
+        "label": "Second date line",
+        "name": "date_line",
+        "type": "text",
+        "default": "/00"
+      },
+      {
+        "label": "Tag",
+        "name": "news_tag",
+        "type": "text",
+        "default": "プレスリリース"
+      },
+      {
+        "label": "Summary",
+        "name": "summary",
+        "type": "text",
+        "default": "テキストが入ります。テキストが入ります。テキストが入ります。テキストが入ります。"
+      },
+      {
+        "label": "Summary hidden on mobile",
+        "name": "summary_extra",
+        "type": "text",
+        "default": "テキストが入ります。テキストが入ります。テキストが入ります。"
+      },
+      {
+        "label": "Link",
+        "name": "link",
+        "type": "link",
+        "supported_types": ["EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG", "PHONE_NUMBER"],
+        "default": {
+          "url": { "href": "#news", "type": "EXTERNAL" },
+          "open_in_new_tab": false,
+          "no_follow": false
+        }
+      }
+    ],
+    "default": [
+      {
+        "date_text": "0000/00",
+        "date_line": "/00",
+        "news_tag": "プレスリリース",
+        "summary": "テキストが入ります。テキストが入ります。テキストが入ります。テキストが入ります。",
+        "summary_extra": "テキストが入ります。テキストが入ります。テキストが入ります。",
+        "link": { "url": { "href": "#news", "type": "EXTERNAL" }, "open_in_new_tab": false, "no_follow": false }
+      },
+      {
+        "date_text": "0000/00",
+        "date_line": "/00",
+        "news_tag": "プレスリリース",
+        "summary": "テキストが入ります。テキストが入ります。テキストが入ります。テキストが入ります。",
+        "summary_extra": "テキストが入ります。テキストが入ります。テキストが入ります。",
+        "link": { "url": { "href": "#news", "type": "EXTERNAL" }, "open_in_new_tab": false, "no_follow": false }
+      },
+      {
+        "date_text": "0000/00",
+        "date_line": "/00",
+        "news_tag": "プレスリリース",
+        "summary": "テキストが入ります。テキストが入ります。テキストが入ります。テキストが入ります。",
+        "summary_extra": "テキストが入ります。テキストが入ります。テキストが入ります。",
+        "link": { "url": { "href": "#news", "type": "EXTERNAL" }, "open_in_new_tab": false, "no_follow": false }
+      },
+      {
+        "date_text": "0000/00",
+        "date_line": "/00",
+        "news_tag": "プレスリリース",
+        "summary": "テキストが入ります。テキストが入ります。テキストが入ります。テキストが入ります。",
+        "summary_extra": "テキストが入ります。テキストが入ります。テキストが入ります。",
+        "link": { "url": { "href": "#news", "type": "EXTERNAL" }, "open_in_new_tab": false, "no_follow": false }
+      }
+    ]
+  },
+  {
+    "label": "Button label",
+    "name": "button_label",
+    "type": "text",
+    "default": "View More"
+  },
+  {
+    "label": "Button link",
+    "name": "button_link",
+    "type": "link",
+    "supported_types": ["EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG", "PHONE_NUMBER"],
+    "default": {
+      "url": { "href": "#news", "type": "EXTERNAL" },
+      "open_in_new_tab": false,
+      "no_follow": false
+    }
+  },
+  {
+    "label": "Button icon",
+    "name": "arrow",
+    "type": "image",
+    "default": { "src": "images/uravo/icons/arrow-right.svg", "alt": "" }
+  }
+]

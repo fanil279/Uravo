@@ -1,0 +1,32 @@
+[
+  {
+    "label": "Logos",
+    "name": "logos",
+    "type": "group",
+    "occurrence": {
+      "min": 1,
+      "max": 20,
+      "default": 7
+    },
+    "children": [
+      {
+        "label": "Logo",
+        "name": "image",
+        "type": "image",
+        "default": {
+          "src": "images/uravo/slider/logo-01.png",
+          "alt": ""
+        }
+      }
+    ],
+    "default": [
+      { "image": { "src": "images/uravo/slider/logo-01.png", "alt": "" } },
+      { "image": { "src": "images/uravo/slider/logo-02.png", "alt": "" } },
+      { "image": { "src": "images/uravo/slider/logo-01.png", "alt": "" } },
+      { "image": { "src": "images/uravo/slider/logo-02.png", "alt": "" } },
+      { "image": { "src": "images/uravo/slider/logo-01.png", "alt": "" } },
+      { "image": { "src": "images/uravo/slider/logo-02.png", "alt": "" } },
+      { "image": { "src": "images/uravo/slider/logo-01.png", "alt": "" } }
+    ]
+  }
+]

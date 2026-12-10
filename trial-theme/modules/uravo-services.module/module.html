@@ -1,0 +1,54 @@
+{% macro href(link) -%}
+	{%- if link and link.url and link.url.href -%}
+		{{- link.url.href -}}
+	{%- endif -%}
+{%- endmacro %}
+
+{% macro resolved_src(image, fallback) -%}
+	{%- if image and image.src and '://' in image.src -%}
+		{{- image.src -}}
+	{%- else -%}
+		{{- get_asset_url(fallback) -}}
+	{%- endif -%}
+{%- endmacro %}
+
+<section class="service" id="service" tabindex="-1" aria-labelledby="service-title" style="--service-diamond: url('{{ resolved_src(module.diamond, '../../images/uravo/decor/diamonds-gold.png') }}'); --service-mobile-image: url('{{ resolved_src(module.mobile_image, '../../images/uravo/service/service-mobile.jpg') }}');">
+	<p class="service-eyebrow">{{ module.eyebrow }}</p>
+	<h2 id="service-title" lang="en">{{ module.title }}</h2>
+	<p class="service-intro service-intro-desktop">{%- for line in (module.intro_desktop or '')|split('\n') -%}{%- if not loop.first -%}<br>{%- endif -%}{{ line }}{%- endfor -%}</p>
+	<p class="service-intro service-intro-mobile">{%- for line in (module.intro_mobile or '')|split('\n') -%}{%- if not loop.first -%}<br>{%- endif -%}{{ line }}{%- endfor -%}</p>
+
+	<div class="service-grid">
+		{% for card in module.cards %}
+		{%- set slug = card.slug or 'service-' ~ loop.index -%}
+		{%- if card.service_number -%}
+			{%- set service_number = card.service_number -%}
+		{%- elif loop.index < 10 -%}
+			{%- set service_number = '0' ~ loop.index -%}
+		{%- else -%}
+			{%- set service_number = loop.index -%}
+		{%- endif -%}
+		<article class="service-card" id="{{ slug }}" tabindex="-1">
+			<div class="service-card-visual">
+				{%- if card.image.src and 'service-04' in card.image.src -%}
+				<img src="{{ resolved_src(card.image, '../../images/uravo/service/service-04.jpg') }}" alt="" loading="lazy" width="986" height="514">
+				{%- elif card.image.src and 'service-03' in card.image.src -%}
+				<img src="{{ resolved_src(card.image, '../../images/uravo/service/service-03.jpg') }}" alt="" loading="lazy" width="986" height="514">
+				{%- elif card.image.src and 'service-02' in card.image.src -%}
+				<img src="{{ resolved_src(card.image, '../../images/uravo/service/service-02.jpg') }}" alt="" loading="lazy" width="986" height="514">
+				{%- else -%}
+				<img src="{{ resolved_src(card.image, '../../images/uravo/service/service-01.jpg') }}" alt="" loading="lazy" width="986" height="514">
+				{%- endif -%}
+				<p class="service-card-label"><span class="service-card-number" lang="en">Service <strong>{{ service_number }}</strong></span><span>{{ card.category }}</span></p>
+			</div>
+			<div class="service-card-panel">
+				<h3 id="{{ slug }}-title">{{ card.title_ja }}<span lang="en">{{ card.title_en }}</span></h3>
+				<p>{%- for line in (card.copy or '')|split('\n') -%}{%- if not loop.first -%}<br>{%- endif -%}{{ line }}{%- endfor -%}</p>
+				<a class="service-card-link btn" href="{{ href(card.link) }}" aria-labelledby="{{ slug }}-link {{ slug }}-title">
+					<span id="{{ slug }}-link" lang="en">{{ card.link_label }}</span><img src="{{ resolved_src(module.arrow, '../../images/uravo/icons/arrow-right.svg') }}" alt="" width="23" height="9">
+				</a>
+			</div>
+		</article>
+		{% endfor %}
+	</div>
+</section>

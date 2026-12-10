@@ -1,0 +1,176 @@
+[
+  {
+    "label": "English title, first line",
+    "name": "title_line_1",
+    "type": "text",
+    "default": "Create the"
+  },
+  {
+    "label": "English title, second line",
+    "name": "title_line_2",
+    "type": "text",
+    "default": "Future"
+  },
+  {
+    "label": "Japanese title",
+    "name": "title_ja",
+    "type": "text",
+    "default": "未来を創造する"
+  },
+  {
+    "label": "Statement lead",
+    "name": "statement_lead",
+    "type": "text",
+    "default": "CTFGROUPは"
+  },
+  {
+    "label": "Text before the blank",
+    "name": "statement_before_blank",
+    "type": "text",
+    "default": "「創造で"
+  },
+  {
+    "label": "Blank token",
+    "name": "statement_blank",
+    "type": "text",
+    "default": "___"
+  },
+  {
+    "label": "Text after the blank",
+    "name": "statement_after_blank",
+    "type": "text",
+    "default": "をデザインする。」"
+  },
+  {
+    "label": "Desktop diamond",
+    "name": "diamond_desktop",
+    "type": "image",
+    "default": {
+      "src": "images/uravo/decor/diamonds-green-sp.png",
+      "alt": ""
+    }
+  },
+  {
+    "label": "Mobile diamond",
+    "name": "diamond_mobile",
+    "type": "image",
+    "default": {
+      "src": "images/uravo/decor/diamonds-gray.png",
+      "alt": ""
+    }
+  },
+  {
+    "label": "Desktop paragraphs",
+    "name": "desktop_paragraphs",
+    "type": "group",
+    "occurrence": {
+      "min": 1,
+      "max": 12,
+      "default": 6
+    },
+    "children": [
+      {
+        "label": "English line",
+        "name": "english_line",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "label": "Paragraph",
+        "name": "copy",
+        "type": "text",
+        "allow_new_line": true,
+        "default": ""
+      }
+    ],
+    "default": [
+      {
+        "english_line": "",
+        "copy": "____には従業員・お客様・関わる全ての皆さまでそれぞれの信念・成し遂げたい事が入ります。"
+      },
+      {
+        "english_line": "",
+        "copy": "私たちUラボはそれぞpれの____を事業を通じてデザインしていくことが、\n私たちの経営理念になります。"
+      },
+      {
+        "english_line": "Discomfort with common sense",
+        "copy": "〜小さな気づきから常識に違和感を〜"
+      },
+      {
+        "english_line": "",
+        "copy": "私たちは経営理念を実現するため、目指すべき指標として、このミッションを掲げています。"
+      },
+      {
+        "english_line": "",
+        "copy": "常に常識に違和感を持ち続けなければ創造で____をデザインする事はできません。"
+      },
+      {
+        "english_line": "",
+        "copy": "1歩1歩着実に成長し、様々なステークホルダーに貢献し、\n未来を創造する会社を必ず創っていきます。"
+      }
+    ]
+  },
+  {
+    "label": "Mobile paragraphs",
+    "name": "mobile_paragraphs",
+    "type": "group",
+    "occurrence": {
+      "min": 1,
+      "max": 8,
+      "default": 2
+    },
+    "children": [
+      {
+        "label": "Paragraph",
+        "name": "copy",
+        "type": "text",
+        "allow_new_line": true,
+        "default": ""
+      }
+    ],
+    "default": [
+      {
+        "copy": "ダミーテキストが入ります。ダミーテキストが入ります。ダミーテキストが入ります。ダミーテキストが入ります。ダミーテキストが入ります。ダミーテキストが入ります。ダミーテキストが入ります。ダミーテキストが入ります。ダミーテキストが入ります。ダミーテキストが入ります。ダミーテキストが入ります。ダミーテキストが入ります。ダミーテキストが入ります。ダミーテキストが入ります。"
+      },
+      {
+        "copy": "ダミーテキストが入ります。ダミーテキストが入ります。ダミーテキストが入ります。ダミーテキストが入ります。ダミーテキストが入ります。ダミーテキストが入ります。ダミーテキストが入ります。ダミーテキストが入ります。ダミーテキストが入ります。ダミーテキストが入ります。ダミーテキストが入ります。ダミーテキストが入ります。ダミーテキストが入ります。ダミーテキストが入ります。"
+      }
+    ]
+  },
+  {
+    "label": "Button label",
+    "name": "button_label",
+    "type": "text",
+    "default": "View More"
+  },
+  {
+    "label": "Button link",
+    "name": "button_link",
+    "type": "link",
+    "supported_types": [
+      "EXTERNAL",
+      "CONTENT",
+      "FILE",
+      "EMAIL_ADDRESS",
+      "BLOG",
+      "PHONE_NUMBER"
+    ],
+    "default": {
+      "url": {
+        "href": "#company",
+        "type": "EXTERNAL"
+      },
+      "open_in_new_tab": false,
+      "no_follow": false
+    }
+  },
+  {
+    "label": "Button icon",
+    "name": "arrow",
+    "type": "image",
+    "default": {
+      "src": "images/uravo/icons/arrow-right.svg",
+      "alt": ""
+    }
+  }
+]

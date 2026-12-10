@@ -1,0 +1,62 @@
+{% macro href(link) -%}
+	{%- if link and link.url and link.url.href -%}
+		{{- link.url.href -}}
+	{%- endif -%}
+{%- endmacro %}
+
+{% macro resolved_src(image, fallback) -%}
+	{%- if image and image.src and '://' in image.src -%}
+		{{- image.src -}}
+	{%- else -%}
+		{{- get_asset_url(fallback) -}}
+	{%- endif -%}
+{%- endmacro %}
+
+<a class="skip-link" href="#main">{{ module.skip_label }}</a>
+
+<header class="site-header" id="top" tabindex="-1">
+	<a class="brand" href="{{ href(module.home_link) or '#top' }}" aria-label="{{ module.home_label }}">
+		<span class="brand-desktop" aria-hidden="true">
+			<svg viewBox="0 0 52 48" fill="none">
+				<path d="M13 3 38 4 50 24 38 44 13 44 1 24Z M18 1 41 10 46 33 28 47 6 37 4 14Z M10 7 34 2 49 20 41 42 18 47 3 29Z" stroke="currentColor" stroke-width=".6"/>
+			</svg>
+			<span lang="en">{{ module.logo_word }}</span>
+		</span>
+		<span class="brand-mobile">
+			<img src="{{ resolved_src(module.logo_mobile, '../../images/uravo/uravo-logo.svg') }}" alt="{{ module.logo_mobile.alt|default('', true) }}" width="191" height="79">
+		</span>
+	</a>
+
+	<button class="menu-toggle" type="button" aria-label="{{ module.menu_open_label }}" aria-expanded="false" aria-controls="primary-navigation" data-label-open="{{ module.menu_open_label }}" data-label-close="{{ module.menu_close_label }}">
+		<span></span>
+		<span></span>
+		<span></span>
+	</button>
+
+	<nav id="primary-navigation" class="primary-navigation" aria-label="{{ module.nav_label }}">
+		<ul>
+			{% for item in module.items %}
+				{% if item.variant == 'submenu' %}
+				<li>
+					<div class="nav-row">
+						<a href="{{ href(item.link) }}">{%- if item.label_mobile -%}<span class="nav-company-desktop">{{ item.link_label }}</span><span class="nav-company-mobile">{{ item.label_mobile }}</span>{%- else -%}{{ item.link_label }}{%- endif -%}</a>
+						<button class="submenu-toggle" type="button" aria-label="{{ item.submenu_name }}の項目を開く" aria-expanded="false" aria-controls="{{ item.submenu_id or 'header-submenu-' ~ loop.index }}">+</button>
+					</div>
+
+					<ul class="submenu" id="{{ item.submenu_id or 'header-submenu-' ~ loop.index }}" hidden>
+						{% for child in item.children %}
+						<li><a href="{{ href(child.link) }}">{{ child.link_label }}</a></li>
+						{% endfor %}
+					</ul>
+				</li>
+				{% elif item.variant == 'recruit' %}
+				<li class="nav-recruit" style="--nav-recruit-image: url('{{ resolved_src(item.panel_image, '../../images/uravo/menu/btn-recruit-sp.jpg') }}')"><a href="{{ href(item.link) }}">{{ item.link_label }}</a></li>
+				{% elif item.variant == 'contact' %}
+				<li class="nav-contact" style="--nav-contact-image: url('{{ resolved_src(item.panel_image, '../../images/uravo/menu/btn-contact-sp.jpg') }}')"><a href="{{ href(item.link) }}">{{ item.link_label }}</a></li>
+				{% else %}
+				<li><a href="{{ href(item.link) }}">{{ item.link_label }}</a></li>
+				{% endif %}
+			{% endfor %}
+		</ul>
+	</nav>
+</header>

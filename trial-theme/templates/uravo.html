@@ -1,0 +1,65 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  label: Uラボ
+-->
+{% extends "./layouts/uravo.html" %}
+
+{% block header %}
+  {% module "uravo_header"
+    path="../modules/uravo-header.module",
+    label="Header",
+    no_wrapper=True
+  %}
+{% endblock header %}
+
+{% block body %}
+  {% module "uravo_hero"
+    path="../modules/uravo-hero.module",
+    label="Hero",
+    no_wrapper=True
+  %}
+  {% module "uravo_logo_slider"
+    path="../modules/uravo-logo-slider.module",
+    label="Logo slider",
+    no_wrapper=True
+  %}
+  {% module "uravo_intro"
+    path="../modules/uravo-intro.module",
+    label="Intro",
+    no_wrapper=True
+  %}
+  {% module "uravo_services"
+    path="../modules/uravo-services.module",
+    label="Services",
+    no_wrapper=True
+  %}
+  {% module "uravo_case_studies"
+    path="../modules/uravo-case-studies.module",
+    label="Case studies",
+    no_wrapper=True
+  %}
+  {% module "uravo_members"
+    path="../modules/uravo-members.module",
+    label="Members",
+    no_wrapper=True
+  %}
+  {% module "uravo_news"
+    path="../modules/uravo-news.module",
+    label="News",
+    no_wrapper=True
+  %}
+  {% module "uravo_cta"
+    path="../modules/uravo-cta.module",
+    label="Recruit and contact",
+    no_wrapper=True
+  %}
+{% endblock body %}
+
+{% block footer %}
+  {% module "uravo_footer"
+    path="../modules/uravo-footer.module",
+    label="Footer",
+    no_wrapper=True
+  %}
+{% endblock footer %}

@@ -1,0 +1,15 @@
+{% macro resolved_src(image, fallback) -%}
+	{%- if image and image.src and '://' in image.src -%}
+		{{- image.src -}}
+	{%- else -%}
+		{{- get_asset_url(fallback) -}}
+	{%- endif -%}
+{%- endmacro %}
+
+<section class="hero" aria-labelledby="hero-title" style="--hero-background: url('{{ resolved_src(module.background_desktop, '../../images/uravo/hero/hero-photo-bg.png') }}');">
+	<div class="hero-mobile-art" aria-hidden="true" style="--hero-mobile-art: url('{{ resolved_src(module.background_mobile, '../../images/uravo/hero/hero-photo-diamonds.png') }}');"></div>
+	<div class="hero-copy">
+		<p lang="en">{{ module.eyebrow }}</p>
+		<h1 id="hero-title">{{ module.title_lead }}<span>{{ module.title_emphasis }}</span></h1>
+	</div>
+</section>

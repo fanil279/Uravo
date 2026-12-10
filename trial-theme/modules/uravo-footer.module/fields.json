@@ -1,0 +1,426 @@
+[
+  {
+    "label": "Logo link",
+    "name": "home_link",
+    "type": "link",
+    "supported_types": [
+      "EXTERNAL",
+      "CONTENT",
+      "FILE",
+      "EMAIL_ADDRESS",
+      "BLOG",
+      "PHONE_NUMBER"
+    ],
+    "default": {
+      "url": {
+        "href": "#top",
+        "type": "EXTERNAL"
+      },
+      "open_in_new_tab": false,
+      "no_follow": false
+    }
+  },
+  {
+    "label": "Logo accessible name",
+    "name": "home_label",
+    "type": "text",
+    "default": "ホーム"
+  },
+  {
+    "label": "Desktop logo word",
+    "name": "logo_word",
+    "type": "text",
+    "default": "LOGO"
+  },
+  {
+    "label": "Mobile logo",
+    "name": "logo_mobile",
+    "type": "image",
+    "default": {
+      "src": "images/uravo/uravo-logo.svg",
+      "alt": "",
+      "width": 191,
+      "height": 79
+    }
+  },
+  {
+    "label": "Navigation label",
+    "name": "nav_label",
+    "type": "text",
+    "default": "フッターナビゲーション"
+  },
+  {
+    "label": "Link groups",
+    "name": "groups",
+    "type": "group",
+    "occurrence": {
+      "min": 0,
+      "max": 6,
+      "default": 2,
+      "sorting_label_field": "link_label"
+    },
+    "children": [
+      {
+        "label": "Label",
+        "name": "link_label",
+        "type": "text",
+        "default": "ラベル"
+      },
+      {
+        "label": "Link",
+        "name": "link",
+        "type": "link",
+        "supported_types": [
+          "EXTERNAL",
+          "CONTENT",
+          "FILE",
+          "EMAIL_ADDRESS",
+          "BLOG",
+          "PHONE_NUMBER"
+        ],
+        "default": {
+          "url": {
+            "href": "#top",
+            "type": "EXTERNAL"
+          },
+          "open_in_new_tab": false,
+          "no_follow": false
+        }
+      },
+      {
+        "label": "Toggle label",
+        "name": "toggle_label",
+        "type": "text",
+        "default": "項目"
+      },
+      {
+        "label": "Child links",
+        "name": "links",
+        "type": "group",
+        "occurrence": {
+          "min": 0,
+          "max": 10,
+          "default": 0,
+          "sorting_label_field": "link_label"
+        },
+        "children": [
+          {
+            "label": "Label",
+            "name": "link_label",
+            "type": "text",
+            "default": "メニュー"
+          },
+          {
+            "label": "Accessible name",
+            "name": "accessible_name",
+            "type": "text",
+            "default": ""
+          },
+          {
+            "label": "Link",
+            "name": "link",
+            "type": "link",
+            "supported_types": [
+              "EXTERNAL",
+              "CONTENT",
+              "FILE",
+              "EMAIL_ADDRESS",
+              "BLOG",
+              "PHONE_NUMBER"
+            ],
+            "default": {
+              "url": {
+                "href": "#top",
+                "type": "EXTERNAL"
+              },
+              "open_in_new_tab": false,
+              "no_follow": false
+            }
+          }
+        ]
+      }
+    ],
+    "default": [
+      {
+        "link_label": "サービス",
+        "toggle_label": "サービスの項目",
+        "link": {
+          "url": {
+            "href": "#service",
+            "type": "EXTERNAL"
+          },
+          "open_in_new_tab": false,
+          "no_follow": false
+        },
+        "links": [
+          {
+            "link_label": "メニュー",
+            "accessible_name": "ゼロセールス",
+            "link": {
+              "url": {
+                "href": "#zero-sales",
+                "type": "EXTERNAL"
+              },
+              "open_in_new_tab": false,
+              "no_follow": false
+            }
+          },
+          {
+            "link_label": "メニュー",
+            "accessible_name": "ゼロマーケティング",
+            "link": {
+              "url": {
+                "href": "#zero-marketing",
+                "type": "EXTERNAL"
+              },
+              "open_in_new_tab": false,
+              "no_follow": false
+            }
+          },
+          {
+            "link_label": "メニュー",
+            "accessible_name": "ゼロプロモーション",
+            "link": {
+              "url": {
+                "href": "#zero-promotion",
+                "type": "EXTERNAL"
+              },
+              "open_in_new_tab": false,
+              "no_follow": false
+            }
+          },
+          {
+            "link_label": "メニュー",
+            "accessible_name": "ゼロユニット",
+            "link": {
+              "url": {
+                "href": "#zero-unit",
+                "type": "EXTERNAL"
+              },
+              "open_in_new_tab": false,
+              "no_follow": false
+            }
+          }
+        ]
+      },
+      {
+        "link_label": "会社情報",
+        "toggle_label": "会社情報の項目",
+        "link": {
+          "url": {
+            "href": "#company",
+            "type": "EXTERNAL"
+          },
+          "open_in_new_tab": false,
+          "no_follow": false
+        },
+        "links": [
+          {
+            "link_label": "会社概要",
+            "accessible_name": "",
+            "link": {
+              "url": {
+                "href": "#company",
+                "type": "EXTERNAL"
+              },
+              "open_in_new_tab": false,
+              "no_follow": false
+            }
+          },
+          {
+            "link_label": "行動指針・経営方針",
+            "accessible_name": "",
+            "link": {
+              "url": {
+                "href": "#company",
+                "type": "EXTERNAL"
+              },
+              "open_in_new_tab": false,
+              "no_follow": false
+            }
+          },
+          {
+            "link_label": "代表挨拶",
+            "accessible_name": "",
+            "link": {
+              "url": {
+                "href": "#company",
+                "type": "EXTERNAL"
+              },
+              "open_in_new_tab": false,
+              "no_follow": false
+            }
+          },
+          {
+            "link_label": "メンバー",
+            "accessible_name": "",
+            "link": {
+              "url": {
+                "href": "#members",
+                "type": "EXTERNAL"
+              },
+              "open_in_new_tab": false,
+              "no_follow": false
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "Direct links",
+    "name": "direct_links",
+    "type": "group",
+    "occurrence": {
+      "min": 0,
+      "max": 8,
+      "default": 4,
+      "sorting_label_field": "link_label"
+    },
+    "children": [
+      {
+        "label": "Label",
+        "name": "link_label",
+        "type": "text",
+        "default": "ラベル"
+      },
+      {
+        "label": "Mobile label",
+        "name": "label_mobile",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "label": "Link",
+        "name": "link",
+        "type": "link",
+        "supported_types": [
+          "EXTERNAL",
+          "CONTENT",
+          "FILE",
+          "EMAIL_ADDRESS",
+          "BLOG",
+          "PHONE_NUMBER"
+        ],
+        "default": {
+          "url": {
+            "href": "#top",
+            "type": "EXTERNAL"
+          },
+          "open_in_new_tab": false,
+          "no_follow": false
+        }
+      }
+    ],
+    "default": [
+      {
+        "link_label": "事例",
+        "label_mobile": "導入事例",
+        "link": {
+          "url": {
+            "href": "#case-study",
+            "type": "EXTERNAL"
+          },
+          "open_in_new_tab": false,
+          "no_follow": false
+        }
+      },
+      {
+        "link_label": "お知らせ",
+        "label_mobile": "",
+        "link": {
+          "url": {
+            "href": "#news",
+            "type": "EXTERNAL"
+          },
+          "open_in_new_tab": false,
+          "no_follow": false
+        }
+      },
+      {
+        "link_label": "採用情報",
+        "label_mobile": "",
+        "link": {
+          "url": {
+            "href": "#recruit",
+            "type": "EXTERNAL"
+          },
+          "open_in_new_tab": false,
+          "no_follow": false
+        }
+      },
+      {
+        "link_label": "お問い合わせ",
+        "label_mobile": "",
+        "link": {
+          "url": {
+            "href": "#contact",
+            "type": "EXTERNAL"
+          },
+          "open_in_new_tab": false,
+          "no_follow": false
+        }
+      }
+    ]
+  },
+  {
+    "label": "Privacy label",
+    "name": "privacy_label",
+    "type": "text",
+    "default": "プライバシーポリシー"
+  },
+  {
+    "label": "Privacy link",
+    "name": "privacy_link",
+    "type": "link",
+    "supported_types": [
+      "EXTERNAL",
+      "CONTENT",
+      "FILE",
+      "EMAIL_ADDRESS",
+      "BLOG",
+      "PHONE_NUMBER"
+    ],
+    "default": {
+      "url": {
+        "href": "#",
+        "type": "EXTERNAL"
+      },
+      "open_in_new_tab": false,
+      "no_follow": false
+    }
+  },
+  {
+    "label": "Desktop copyright",
+    "name": "copyright_desktop",
+    "type": "text",
+    "default": "© copyright 2024 Uラボ FE LLC"
+  },
+  {
+    "label": "Mobile copyright",
+    "name": "copyright_mobile",
+    "type": "text",
+    "default": "© copyright 2024 CTF group"
+  },
+  {
+    "label": "Copyright link",
+    "name": "copyright_link",
+    "type": "link",
+    "supported_types": [
+      "EXTERNAL",
+      "CONTENT",
+      "FILE",
+      "EMAIL_ADDRESS",
+      "BLOG",
+      "PHONE_NUMBER"
+    ],
+    "default": {
+      "url": {
+        "href": "#top",
+        "type": "EXTERNAL"
+      },
+      "open_in_new_tab": false,
+      "no_follow": false
+    }
+  }
+]
